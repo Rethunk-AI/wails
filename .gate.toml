@@ -1,0 +1,29 @@
+# The gate covers v3 Go only. Everything else is upstream-owned; the fork changes nothing there:
+# v2 (all gates), the v2/v3 runtime biome/tsc gates, upstream actionlint, shellcheck and tools/sponsorkit.
+# vet skips structtag/stdmethods (generator fixtures are deliberately odd) and unsafeptr (upstream purego/cgo FFI).
+# build_assets are templates (not buildable packages); packages with no GoFiles have nothing to build.
+# No go test: upstream's tests open folders and browsers on the desktop (xdg-open), and the fork changes no Go code.
+
+[gates.v3-go]
+dir = "v3"
+timeout = "15m"
+run = """
+pkgs=$(go list -f '{{if .GoFiles}}{{.ImportPath}}{{end}}' ./... | grep -v /build_assets/) &&
+go build $pkgs && go vet -structtag=false -stdmethods=false -unsafeptr=false $pkgs
+"""
+
+# upstream-owned; the fork changes nothing there
+[detect]
+exclude = [
+  "v2", "v2-vuln", "v3", "v3-vuln", "v2/internal/frontend/runtime",
+  "v3/internal/runtime/desktop/@wailsio/runtime",
+  "tools/sponsorkit", "tools/sponsorkit-vuln", "tools/starhistory", "tools/starhistory-vuln",
+]
+
+# upstream-owned; the fork changes nothing there (upstream actionlint)
+[gates.workflows]
+run = "true"
+
+# upstream-owned; the fork changes nothing there (upstream shellcheck)
+[gates.shell]
+run = "true"
