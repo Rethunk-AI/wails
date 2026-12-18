@@ -18,6 +18,7 @@ exclude = [
   "v2", "v2-vuln", "v3", "v3-vuln", "v2/internal/frontend/runtime",
   "v3/internal/runtime/desktop/@wailsio/runtime",
   "tools/sponsorkit", "tools/sponsorkit-vuln", "tools/starhistory", "tools/starhistory-vuln",
+  "v3/internal/webview2/scripts", "v3/internal/webview2/scripts-vuln",
 ]
 
 # upstream-owned; the fork changes nothing there (upstream actionlint)
